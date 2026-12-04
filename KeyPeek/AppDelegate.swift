@@ -115,8 +115,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let key = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
         if key.isEmpty {
             keychain.delete()
-        } else {
-            keychain.save(key)
+        } else if !keychain.save(key) {
+            let failed = NSAlert()
+            failed.messageText = "The API key could not be saved"
+            failed.informativeText = "The Keychain refused it. Please try again."
+            failed.runModal()
         }
     }
 
